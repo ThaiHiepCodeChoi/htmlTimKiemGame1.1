@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HỆ CHUYÊN GIA TÌM GAME // V.30.1_FINAL</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Beaufort+for+LOL:ital,wght@0,700;1,700&family=Orbitron:wght@400;700&family=Roboto:wght@400;500;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="intro-screen" class="screen active">
+        <video id="intro-video" autoplay muted playsinline>
+            <source src="truong-dai-hoc-dong-thap.mp4" type="video/mp4">
+        </video>
+        <button class="skip-intro-btn" onclick="finishIntro()">BỎ QUA INTRO <i class="fa-solid fa-forward"></i></button>
+    </div>
+
+    <div id="landing-page" style="display:none;">
+        <canvas id="matrix-bg"></canvas>
+        <div class="bg-overlay"></div>
+
+        <header class="riot-nav">
+            <div class="nav-left">
+                <div class="nav-logo"><img src="logo.png" alt="Logo" onerror="this.src='https://placehold.co/50x50/transparent/FFF?text=GES'"></div>
+                <div class="nav-links">
+                    <div class="nav-item active" onmouseenter="playSfx('hover')" onclick="goToScreen('search-screen')">TÌM KIẾM</div>
+                    <div class="nav-item" onmouseenter="playSfx('hover')" onclick="toggleFavorites()">KHO CỦA TÔI</div>
+                    <div class="nav-item" onmouseenter="playSfx('hover')" onclick="goToScreen('info-screen')">THÔNG TIN</div>
+                    <div class="nav-item" onmouseenter="playSfx('hover')" onclick="toggleContact()">LIÊN HỆ</div>
+                </div>
+            </div>
+            <div class="nav-right">
+                <span class="admin-login-btn" onclick="toggleLoginModal()" title="Quản trị viên"><i class="fa-solid fa-user-lock"></i></span>
+                <button class="cta-btn" onmouseenter="playSfx('hover')" onclick="goToScreen('search-screen')">TRA CỨU NGAY</button>
+            </div>
+        </header>
+
+        <div id="home-screen">
+            <div class="hero-content">
+                <div class="hero-title">HỆ THỐNG<br>TÌM KIẾM<br>GAME</div>
+                <div class="hero-desc">Khám phá kho tàng các tựa game đỉnh cao. Hệ thống chuyên gia sử dụng thuật toán suy diễn tiến để tìm ra kết quả chính xác nhất cho bạn.</div>
+                <div class="hero-actions">
+                    <button class="hero-btn-primary" onmouseenter="playSfx('hover')" onclick="goToScreen('search-screen')">BẮT ĐẦU</button>
+                    <button class="hero-btn-secondary" onmouseenter="playSfx('hover')" onclick="goToScreen('info-screen')">XEM CHI TIẾT</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="contact-fab" onmouseenter="playSfx('hover')" onclick="toggleContact()" title="Liên hệ hỗ trợ"><i class="fa-solid fa-headset"></i></div>
+
+    <div id="contact-modal" onclick="if(event.target == this) toggleContact()">
+        <div class="contact-box">
+            <h2 class="contact-header">LIÊN HỆ ĐỘI NGŨ PHÁT TRIỂN</h2>
+            <div class="contact-grid">
+                <div class="contact-member" onmousemove="handleTilt(event, this)" onmouseleave="resetTilt(this)">
+                    <a href="#" class="member-avt-wrapper"><img src="https://placehold.co/100x100?text=Duy" class="member-avt"></a>
+                    <div class="c-name">Trịnh Quang Duy</div><div class="c-info">duykami2003@gmail.com</div>
+                </div>
+                <div class="contact-member" onmousemove="handleTilt(event, this)" onmouseleave="resetTilt(this)">
+                    <a href="#" class="member-avt-wrapper"><img src="https://placehold.co/100x100?text=Anh" class="member-avt"></a>
+                    <div class="c-name">Nguyễn Thế Anh</div><div class="c-info">theanhthdt@gamil.com</div>
+                </div>
+                <div class="contact-member" onmousemove="handleTilt(event, this)" onmouseleave="resetTilt(this)">
+                    <a href="#" class="member-avt-wrapper"><img src="https://placehold.co/100x100?text=Hoa" class="member-avt"></a>
+                    <div class="c-name">Ngô Quốc Hòa</div><div class="c-info">Ngoquochoa01242@gmail.com</div>
+                </div>
+                <div class="contact-member" onmousemove="handleTilt(event, this)" onmouseleave="resetTilt(this)">
+                    <a href="#" class="member-avt-wrapper"><img src="./avt1.jpg" class="member-avt"></a>
+                    <div class="c-name">Thái Hiệp NNH</div><div class="c-info">hiepchannel098@gmail.com</div>
+                </div>
+            </div>
+            <p style="color:#aaa; font-style:italic; margin-bottom:20px; font-size:14px;">XIN CHÂN THÀNH CẢM ƠN BẠN ĐÃ SỬ DỤNG HỆ THỐNG CỦA CHÚNG TÔI</p>
+            <button class="close-contact-btn" onmouseenter="playSfx('hover')" onclick="toggleContact()">ĐÓNG CỬA SỔ</button>
+        </div>
+    </div>
+
+    <div id="favorites-modal" onclick="if(event.target == this) toggleFavorites()">
+        <div class="contact-box" style="max-width: 800px;">
+            <h2 class="contact-header" style="border-bottom: 1px dashed #333; padding-bottom: 15px;">
+                <i class="fa-solid fa-heart" style="color:var(--secondary-neon)"></i> KHO GAME YÊU THÍCH
+            </h2>
+            <div id="fav-list-container" class="fav-grid"></div>
+            <div id="fav-empty-msg" style="display:none; color:#666; font-style:italic; margin: 30px 0;">Chưa có game nào được lưu.</div>
+            <button class="cta-btn" style="background:var(--secondary-neon); margin-top:20px;" onclick="toggleFavorites()">ĐÓNG CỬA SỔ</button>
+        </div>
+    </div>
+
+    <div id="login-modal" class="modal-overlay" style="display:none;">
+        <div class="login-box">
+            <h2><i class="fa-solid fa-shield-halved"></i> QUẢN TRỊ VIÊN</h2>
+            <input type="password" id="admin-pass" placeholder="Nhập mật khẩu truy cập...">
+            <div style="margin-top:20px;">
+                <button class="login-submit" onclick="checkLogin()">ĐĂNG NHẬP</button>
+                <button class="login-cancel" onclick="toggleLoginModal()">HỦY</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="search-screen" class="screen">
+        <button class="back-btn" onmouseenter="playSfx('hover')" onclick="backToHome()"><i class="fa-solid fa-house"></i> TRANG CHỦ</button>
+        <div class="container">
+            <h2 style="color:var(--primary-blue); font-family:'Orbitron'; border-bottom:2px solid var(--accent-gold); padding-bottom:10px;">// NHẬP DỮ LIỆU ĐẦU VÀO</h2>
+            
+            <div id="loading-overlay" style="display:none;">
+                <div class="cyber-spinner"></div>
+                <div class="loading-text">ĐANG TRUY XUẤT DỮ LIỆU...</div>
+                <div id="random-text" style="margin-top:10px; color:#888; font-family:'Share Tech Mono';"></div>
+            </div>
+
+            <div id="wizard-overlay" style="display:none;">
+                <div class="wizard-box">
+                    <div class="wizard-question" id="wizard-question"></div>
+                    <div class="wizard-options" id="wizard-options"></div>
+                    <button class="wizard-cancel" onclick="closeWizard()">HỦY TƯ VẤN</button>
+                </div>
+            </div>
+
+            <div class="search-form">
+                <div class="form-group"><label>NỀN TẢNG</label><select id="platform" onchange="playSfx('hover')"><option value="N1">Steam</option><option value="N2">Epic Store</option><option value="N3">Webs</option></select></div>
+                <div class="form-group"><label>CHẾ ĐỘ</label><select id="mode" onchange="playSfx('hover')"><option value="K1">Chơi đơn</option><option value="K2">Nhiều người</option></select></div>
+                <div class="form-group"><label>NHÀ PHÁT HÀNH</label><select id="publisher" onchange="playSfx('hover')"><option value="H1">Blizzard</option><option value="H2">Sony</option><option value="H3">Garena</option><option value="H4">Tencent</option></select></div>
+                <div class="form-group"><label>CHI PHÍ</label><select id="cost" onchange="playSfx('hover')"><option value="C1">Miễn phí</option><option value="C2">Trả phí</option></select></div>
+                <div class="form-group full-width"><label>THỂ LOẠI</label><select id="genre" onchange="playSfx('hover')"><option value="T1">Nhập vai (RPG)</option><option value="T2">Chiến thuật</option><option value="T3">Thể thao</option><option value="T4">Đối kháng</option></select></div>
+                
+                <button class="search-btn" onmouseenter="playSfx('hover')" onclick="performSearch()">PHÂN TÍCH VÀ TÌM KIẾM</button>
+                
+                <div class="extra-actions">
+                    <button class="btn-extra btn-wizard" onmouseenter="playSfx('hover')" onclick="startWizard()"><i class="fa-solid fa-user-astronaut"></i> AI TƯ VẤN</button>
+                    <button class="btn-extra btn-random" onmouseenter="playSfx('hover')" onclick="startRandomSearch()"><i class="fa-solid fa-dice"></i> THỬ VẬN MAY</button>
+                </div>
+            </div>
+            <div id="result-area"></div>
+        </div>
+    </div>
+
+    <div id="admin-screen" class="screen">
+        <button class="back-btn" onmouseenter="playSfx('hover')" onclick="backToHome()"><i class="fa-solid fa-right-from-bracket"></i> ĐĂNG XUẤT</button>
+        <div class="container" style="max-width: 1400px;">
+            <h2 style="color: #ff3333; font-family:'Orbitron'; border-bottom: 2px solid #ff3333;">// HỆ THỐNG QUẢN TRỊ DỮ LIỆU</h2>
+            <div class="admin-panel">
+                <div class="admin-form">
+                    <h3>THÔNG TIN GAME</h3>
+                    <input type="hidden" id="edit-index">
+                    <div class="form-row">
+                        <input type="text" id="edit-id" placeholder="Mã Game (VD: G1)">
+                        <input type="text" id="edit-name" placeholder="Tên Game">
+                    </div>
+                    <div class="form-row">
+                        <select id="edit-n"><option value="N1">Steam</option><option value="N2">Epic</option><option value="N3">Webs</option></select>
+                        <select id="edit-k"><option value="K1">Chơi đơn</option><option value="K2">Nhiều người</option></select>
+                        <select id="edit-h"><option value="H1">Blizzard</option><option value="H2">Sony</option><option value="H3">Garena</option><option value="H4">Tencent</option></select>
+                        <select id="edit-c"><option value="C1">Miễn phí</option><option value="C2">Trả phí</option></select>
+                        <select id="edit-t"><option value="T1">Nhập vai</option><option value="T2">Chiến thuật</option><option value="T3">Thể thao</option><option value="T4">Đối kháng</option></select>
+                    </div>
+                    <textarea id="edit-desc" rows="4" placeholder="Mô tả game..."></textarea>
+                    <div class="admin-actions">
+                        <button class="btn-save" onmouseenter="playSfx('hover')" onclick="saveGameData()"><i class="fa-solid fa-floppy-disk"></i> LƯU DỮ LIỆU</button>
+                        <button class="btn-clear" onmouseenter="playSfx('hover')" onclick="clearAdminForm()"><i class="fa-solid fa-rotate-right"></i> LÀM MỚI</button>
+                    </div>
+                    <hr style="border: 0; border-top: 1px dashed #444; margin: 20px 0;">
+                    <h3 style="color:#ff9800"><i class="fa-solid fa-key"></i> ĐỔI MẬT KHẨU ADMIN</h3>
+                    <div class="form-row">
+                        <input type="password" id="new-admin-pass" placeholder="Nhập mật khẩu mới..." style="margin-bottom:0;">
+                        <button class="btn-save" style="background:#ff9800; width:40%;" onclick="changeAdminPass()">XÁC NHẬN</button>
+                    </div>
+                </div>
+                <div class="admin-list-wrapper">
+                    <h3>DANH SÁCH HIỆN CÓ (<span id="total-games">0</span>)</h3>
+                    <div class="table-scroll">
+                        <table class="data-table">
+                            <thead><tr><th>ID</th><th>Tên Game</th><th>Nền tảng</th><th>Thao tác</th></tr></thead>
+                            <tbody id="admin-table-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="info-screen" class="screen">
+        <button class="back-btn" onmouseenter="playSfx('hover')" onclick="backToHome()"><i class="fa-solid fa-house"></i> TRANG CHỦ</button>
+        <div class="container" style="display:flex; justify-content:center; background:none; border:none; box-shadow:none;">
+            <div class="info-layout" style="max-width: 700px;">
+                <img src="./avt1.jpg" class="info-avatar-large">
+                <div class="info-name">THÁI HIỆP NNH</div>
+                <span class="info-role">LEAD DEVELOPER</span>
+                <div class="info-section-title">// THÔNG SỐ KỸ THUẬT HỆ THỐNG</div>
+                <table class="tech-table">
+                    <tr><th>TÊN HỆ THỐNG</th><td>G.E.S (Game Expert System)</td></tr>
+                    <tr><th>PHIÊN BẢN</th><td>V.3.1 (Final)</td></tr>
+                    <tr><th>CƠ CHẾ</th><td>Suy diễn tiến & Dynamic Data</td></tr>
+                    <tr><th>ĐƠN VỊ</th><td>Trường Đại học Đồng Tháp</td></tr>
+                    <tr><th>TRẠNG THÁI</th><td class="status-active">● Đang hoạt động (Online)</td></tr>
+                </table>
+                <p class="info-desc">> <strong>MÔ TẢ:</strong> Hệ thống chuyên gia tư vấn game tích hợp quản trị dữ liệu động.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="trailer-modal">
+        <div class="trailer-container">
+            <div class="trailer-close" onclick="closeTrailer()">[ ĐÓNG TRAILER ]</div>
+            <iframe id="trailer-frame" width="100%" height="100%" src="" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+    </div>
+
+    <div id="music-widget">
+        <div class="widget-header">
+            <span class="widget-title"><i class="fa-solid fa-music"></i> AUDIO SYSTEM</span>
+            <div>
+                <span style="cursor:pointer; color:var(--primary-blue); margin-right:10px;" onclick="togglePlaylist(event)"><i class="fa-solid fa-list-ul"></i></span>
+                <span style="cursor:pointer; color:#fff; margin-right:10px;" onclick="toggleMusicWidget(event)">_</span>
+                <span style="cursor:pointer; color:var(--secondary-neon);" onclick="closeMusicWidget(event)">X</span>
+            </div>
+        </div>
+        <div class="widget-content">
+            <div class="song-name" id="song-name">Đang chờ khởi động...</div>
+            <div id="youtube-player-container" style="display:none;"></div>
+            <div class="audio-controls">
+                <button class="ctrl-btn" onmouseenter="playSfx('hover')" onclick="prevTrack()"><i class="fa-solid fa-backward-step"></i></button>
+                <button class="ctrl-btn" onmouseenter="playSfx('hover')" onclick="togglePlay()"><i class="fa-solid fa-play" id="play-icon"></i></button>
+                <button class="ctrl-btn" onmouseenter="playSfx('hover')" onclick="nextTrack()"><i class="fa-solid fa-forward-step"></i></button>
+            </div>
+            <div class="visualizer" id="visualizer"><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div></div>
+            <div id="playlist-view" style="display:none;"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

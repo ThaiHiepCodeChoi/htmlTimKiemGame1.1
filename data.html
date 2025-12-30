@@ -1,0 +1,405 @@
+<script>
+    // --- 1. DỮ LIỆU GAME (FULL 192 LUẬT TỪ FILE WORD) ---
+    const gamesDatabase = [
+        { id: "G1", name: "The Witcher 3", n: "N1", k: "K1", h: "H1", c: "C1", t: "T1", desc: "Là tựa game nhập vai chơi đơn do hãng Blizzard phát hành hoàn toàn miễn phí trên Steam. Tại đây, bạn sẽ hóa thân vào Geralt – một Hunter đi săn quỷ dữ và phù thủy đang làm rối loạn bình yên nơi bạn sinh sống." },
+        { id: "G2", name: "Cyberpunk 2077", n: "N1", k: "K1", h: "H1", c: "C2", t: "T1", desc: "Là tựa game nhập vai chơi đơn do hãng Blizzard phát hành trả phí trên Steam. Bạn sẽ bước vào Night City, một thành phố tương lai đầy nguy hiểm, nơi quyết định của bạn sẽ ảnh hưởng đến số phận cả thành phố." },
+        { id: "G3", name: "Elden Ring", n: "N1", k: "K1", h: "H2", c: "C1", t: "T1", desc: "Là tựa game nhập vai chơi đơn do hãng Sony phát hành hoàn toàn miễn phí trên Steam. Game cho phép bạn khám phá một thế giới mở rộng lớn, chiến đấu với những sinh vật hùng mạnh và giải mã những bí ẩn cổ xưa." },
+        { id: "G4", name: "Dark Souls III", n: "N1", k: "K1", h: "H2", c: "C2", t: "T1", desc: "Là tựa game nhập vai chơi đơn do hãng Sony phát hành trả phí trên Steam. Trò chơi nổi tiếng với độ khó cao, nơi người chơi phải vượt qua các thử thách gian nan và đánh bại những trùm khổng lồ." },
+        { id: "G5", name: "Sekiro", n: "N1", k: "K1", h: "H3", c: "C1", t: "T1", desc: "Là tựa game nhập vai chơi đơn do hãng Garena phát hành hoàn toàn miễn phí trên Steam. Với cơ chế chiến đấu tinh tế, bạn sẽ vào vai một Shinobi phục thù trong thời kỳ Sengoku đầy hỗn loạn." },
+        { id: "G6", name: "Bloodborne", n: "N1", k: "K1", h: "H3", c: "C2", t: "T1", desc: "Là tựa game nhập vai chơi đơn do hãng Garena phát hành trả phí trên Steam. Bạn sẽ khám phá thành phố Yharnam đầy quái vật kinh dị và tìm kiếm câu trả lời về bệnh dịch kỳ lạ." },
+        { id: "G7", name: "Skyrim", n: "N1", k: "K1", h: "H4", c: "C1", t: "T1", desc: "Là tựa game nhập vai chơi đơn do hãng Tencent phát hành hoàn toàn miễn phí trên Steam. Bạn có thể tự do khám phá vùng đất rộng lớn Skyrim, hoàn thành nhiệm vụ và rèn luyện kỹ năng chiến đấu." },
+        { id: "G8", name: "Fallout 4", n: "N1", k: "K1", h: "H4", c: "C2", t: "T1", desc: "Là tựa game nhập vai chơi đơn do hãng Tencent phát hành trả phí trên Steam. Game đặt bạn vào thế giới hậu tận thế, nơi bạn sẽ sinh tồn, xây dựng và chiến đấu với các mối đe dọa từ môi trường hoang tàn." },
+        { id: "G9", name: "Fallout New Vegas", n: "N1", k: "K2", h: "H1", c: "C1", t: "T1", desc: "Là tựa game nhập vai có chế độ nhiều người chơi do hãng Blizzard phát hành hoàn toàn miễn phí trên Steam. Bạn sẽ điều khiển nhân vật giữa các phe phái để giành quyền kiểm soát vùng hoang mạc Nevada." },
+        { id: "G10", name: "Final Fantasy VII Remake", n: "N1", k: "K2", h: "H1", c: "C2", t: "T1", desc: "Là tựa game nhập vai có chế độ nhiều người chơi do hãng Blizzard phát hành trả phí trên Steam. Bạn sẽ đồng hành cùng Cloud và nhóm của mình chống lại tập đoàn Shinra đầy quyền lực và bí ẩn." },
+        { id: "G11", name: "Final Fantasy XVI", n: "N1", k: "K2", h: "H2", c: "C1", t: "T1", desc: "Là tựa game nhập vai có chế độ nhiều người chơi do hãng Sony phát hành hoàn toàn miễn phí trên Steam. Người chơi sẽ theo chân Clive – một chiến binh mạnh mẽ trong cuộc xung đột giữa các vương quốc và sinh vật ma thuật hùng mạnh." },
+        { id: "G12", name: "Persona 5 Royal", n: "N1", k: "K2", h: "H2", c: "C2", t: "T1", desc: "Là tựa game nhập vai có chế độ nhiều người chơi do hãng Sony phát hành trả phí trên Steam. Bạn sẽ vào vai một học sinh trung học kép danh, chiến đấu trong thế giới tâm linh để thay đổi trái tim của những kẻ xấu xa." },
+        { id: "G13", name: "Nier Automata", n: "N2", k: "K1", h: "H1", c: "C1", t: "T1", desc: "Là tựa game nhập vai chơi đơn do hãng Blizzard phát hành hoàn toàn miễn phí trên Epic. Bạn sẽ hóa thân vào android chiến binh chiến đấu chống lại máy móc để khám phá sự thật về thế giới hậu tận thế." },
+        { id: "G14", name: "Nier Replicant", n: "N2", k: "K1", h: "H1", c: "C2", t: "T1", desc: "Là tựa game nhập vai chơi đơn do hãng Blizzard phát hành trả phí trên Epic. Game kể về hành trình của nhân vật chính tìm cách cứu em gái và khám phá những bí mật đau thương về nhân loại." },
+        { id: "G15", name: "Dragon Age Inquisition", n: "N2", k: "K1", h: "H2", c: "C1", t: "T1", desc: "Là tựa game nhập vai chơi đơn do hãng Sony phát hành hoàn toàn miễn phí trên Epic. Bạn sẽ dẫn dắt một nhóm anh hùng chống lại các thế lực hắc ám, quyết định số phận vương quốc Thedas." },
+        { id: "G16", name: "Mass Effect Legendary Edition", n: "N2", k: "K1", h: "H2", c: "C2", t: "T1", desc: "Là tựa game nhập vai chơi đơn do hãng Sony phát hành trả phí trên Epic. Bạn vào vai Commander Shepard, xây dựng đội hình và đưa ra quyết định ảnh hưởng đến toàn bộ thiên hà." },
+        { id: "G17", name: "Mass Effect Andromeda", n: "N2", k: "K1", h: "H3", c: "C1", t: "T1", desc: "Là tựa game nhập vai chơi đơn do hãng Garena phát hành hoàn toàn miễn phí trên Epic. Người chơi khám phá thiên hà Andromeda, xây dựng thuộc địa mới và chiến đấu với các thế lực ngoài hành tinh." },
+        { id: "G18", name: "Baldur’s Gate 3", n: "N2", k: "K1", h: "H3", c: "C2", t: "T1", desc: "Là tựa game nhập vai chơi đơn do hãng Garena phát hành trả phí trên Epic. Dựa trên thế giới Dungeons & Dragons, nơi bạn sẽ phiêu lưu, chiến đấu và đưa ra quyết định ảnh hưởng đến cốt truyện." },
+        { id: "G19", name: "Divinity Original Sin 2", n: "N2", k: "K1", h: "H4", c: "C1", t: "T1", desc: "Là tựa game nhập vai chơi đơn do hãng Tencent phát hành hoàn toàn miễn phí trên Epic. Game nổi bật với cơ chế chiến đấu theo lượt, phép thuật đa dạng và cốt truyện phong phú." },
+        { id: "G20", name: "Kingdom Hearts III", n: "N2", k: "K1", h: "H4", c: "C2", t: "T1", desc: "Là tựa game nhập vai chơi đơn do hãng Tencent phát hành trả phí trên Epic. Bạn sẽ cùng Sora phiêu lưu qua các thế giới Disney để chống lại bóng tối và cứu bạn bè." },
+        { id: "G21", name: "Yakuza 0", n: "N2", k: "K2", h: "H1", c: "C1", t: "T1", desc: "Là tựa game nhập vai có chế độ nhiều người chơi do hãng Blizzard phát hành hoàn toàn miễn phí trên Epic. Bạn sẽ theo chân Kazuma Kiryu trong cuộc sống ngầm của giới Yakuza, kết hợp giữa chiến đấu và các mini-game thú vị." },
+        { id: "G22", name: "Yakuza: Like a Dragon", n: "N2", k: "K2", h: "H1", c: "C2", t: "T1", desc: "Là tựa game nhập vai có chế độ nhiều người chơi do hãng Blizzard phát hành trả phí trên Epic. Bạn sẽ vào vai Ichiban Kasuga, trải nghiệm hệ thống chiến đấu theo lượt mới lạ và khám phá các câu chuyện nhân văn trong thế giới ngầm Nhật Bản." },
+        { id: "G23", name: "Monster Hunter World", n: "N2", k: "K2", h: "H2", c: "C1", t: "T1", desc: "Là tựa game nhập vai có chế độ nhiều người chơi do hãng Sony phát hành hoàn toàn miễn phí trên Epic. Bạn và bạn bè săn quái vật khổng lồ, chế tạo vũ khí và áo giáp từ những sinh vật này." },
+        { id: "G24", name: "Monster Hunter Rise", n: "N2", k: "K2", h: "H2", c: "C2", t: "T1", desc: "Là tựa game nhập vai có chế độ nhiều người chơi do hãng Sony phát hành trả phí trên Epic. Game tiếp tục thế giới săn quái vật với cơ chế chiến đấu linh hoạt và các kỹ năng mới." },
+        { id: "G25", name: "Horizon Zero Dawn", n: "N3", k: "K1", h: "H1", c: "C1", t: "T1", desc: "Là tựa game nhập vai chơi đơn do hãng Blizzard phát hành hoàn toàn miễn phí trên Webs. Bạn vào vai Aloy khám phá thế giới hậu khải huyền với robot khổng lồ và bí ẩn về quá khứ nhân loại." },
+        { id: "G26", name: "Horizon Forbidden West", n: "N3", k: "K1", h: "H1", c: "C2", t: "T1", desc: "Là tựa game nhập vai chơi đơn do hãng Blizzard phát hành trả phí trên Webs. Tiếp tục cuộc phiêu lưu của Aloy để khám phá các vùng đất mới, chiến đấu với các sinh vật cơ khí nguy hiểm." },
+        { id: "G27", name: "Assassin’s Creed Valhalla", n: "N3", k: "K1", h: "H2", c: "C1", t: "T1", desc: "Là tựa game nhập vai chơi đơn do hãng Sony phát hành hoàn toàn miễn phí trên Webs. Bạn vào vai Eivor, một chiến binh Viking, khám phá Anh thời kỳ Trung Cổ và tham gia các trận chiến lớn." },
+        { id: "G28", name: "Assassin’s Creed Odyssey", n: "N3", k: "K1", h: "H2", c: "C2", t: "T1", desc: "Là tựa game nhập vai chơi đơn do hãng Sony phát hành trả phí trên Webs. Bạn sẽ phiêu lưu trong Hy Lạp cổ đại, tham gia các trận chiến lịch sử và lựa chọn đường đi riêng của mình." },
+        { id: "G29", name: "Assassin’s Creed Origins", n: "N3", k: "K1", h: "H3", c: "C1", t: "T1", desc: "Là tựa game nhập vai chơi đơn do hãng Garena phát hành hoàn toàn miễn phí trên Webs. Game kể về khởi đầu của dòng Assassin, khám phá Ai Cập cổ đại và những bí mật đen tối của thời đại Pharaoh." },
+        { id: "G30", name: "Star Wars Jedi: Fallen Order", n: "N3", k: "K1", h: "H3", c: "C2", t: "T1", desc: "Là tựa game nhập vai chơi đơn do hãng Garena phát hành trả phí trên Webs. Bạn vào vai Cal Kestis, một Jedi trẻ sống sót sau Order 66, phiêu lưu khắp thiên hà để hồi phục lại quyền lực Jedi." },
+        { id: "G31", name: "Star Wars Jedi: Survivor", n: "N3", k: "K1", h: "H4", c: "C1", t: "T1", desc: "Là tựa game nhập vai chơi đơn do hãng Tencent phát hành hoàn toàn miễn phí trên Webs. Game tiếp tục hành trình của Cal Kestis chống lại Đế chế và khám phá sức mạnh của mình." },
+        { id: "G32", name: "Diablo III", n: "N3", k: "K1", h: "H4", c: "C2", t: "T1", desc: "Là tựa game nhập vai chơi đơn do hãng Tencent phát hành trả phí trên Webs. Bạn sẽ chiến đấu qua các ngục tối, đánh bại quái vật và trùm cuối để cứu Sanctuary khỏi bóng tối." },
+        { id: "G33", name: "Diablo IV", n: "N1", k: "K2", h: "H1", c: "C1", t: "T1", desc: "Là tựa game nhập vai có chế độ nhiều người chơi do hãng Blizzard phát hành hoàn toàn miễn phí trên Steam. Game mang đến thế giới mở rộng lớn, nhiệm vụ phong phú và các trận chiến đa dạng chống lại ác quỷ." },
+        { id: "G34", name: "Path of Exile", n: "N1", k: "K2", h: "H1", c: "C2", t: "T1", desc: "Là tựa game nhập vai có chế độ nhiều người chơi do hãng Blizzard phát hành trả phí trên Steam. Nơi bạn khám phá Wraeclast, chiến đấu với quái vật, nâng cấp kỹ năng và tùy chỉnh nhân vật sâu sắc." },
+        { id: "G35", name: "Dark Souls I", n: "N1", k: "K2", h: "H2", c: "C1", t: "T1", desc: "Là tựa game nhập vai có chế độ nhiều người chơi do hãng Sony phát hành hoàn toàn miễn phí trên Steam. Nổi tiếng với độ khó cao, nơi bạn khám phá thế giới bóng tối và đối mặt với các thử thách khắc nghiệt." },
+        { id: "G36", name: "Dark Souls II", n: "N1", k: "K2", h: "H2", c: "C2", t: "T1", desc: "Là tựa game nhập vai có chế độ nhiều người chơi do hãng Sony phát hành trả phí trên Steam. Tiếp tục câu chuyện trong thế giới ngục tối, nơi mỗi trận chiến đều đòi hỏi kỹ năng và chiến lược cao." },
+        { id: "G37", name: "Soul Knight", n: "N1", k: "K2", h: "H3", c: "C1", t: "T1", desc: "Là tựa game nhập vai có chế độ nhiều người chơi do hãng Garena phát hành hoàn toàn miễn phí trên Steam. Kết hợp phong cách roguelike, nơi bạn khám phá ngục tối và chiến đấu với vô số kẻ thù." },
+        { id: "G38", name: "Nioh 2", n: "N1", k: "K2", h: "H3", c: "C2", t: "T1", desc: "Là tựa game nhập vai có chế độ nhiều người chơi do hãng Garena phát hành trả phí trên Steam. Bạn vào vai một chiến binh samurai, chiến đấu chống lại yokai trong thế giới Nhật Bản phong kiến." },
+        { id: "G39", name: "GreedFall", n: "N1", k: "K2", h: "H4", c: "C1", t: "T1", desc: "Là tựa game nhập vai có chế độ nhiều người chơi do hãng Tencent phát hành hoàn toàn miễn phí trên Steam. Bạn khám phá đảo kì bí, thương lượng với các phe phái và chiến đấu với sinh vật huyền bí." },
+        { id: "G40", name: "Elden Ring: Shadow of the Erdtree", n: "N1", k: "K2", h: "H4", c: "C2", t: "T1", desc: "Là tựa game nhập vai có chế độ nhiều người chơi do hãng Tencent phát hành trả phí trên Steam. Bạn khám phá vùng đất mới, chiến đấu với quái vật hùng mạnh và giải mã những bí ẩn cổ xưa." },
+        { id: "G41", name: "Tales of Arise", n: "N2", k: "K2", h: "H1", c: "C1", t: "T1", desc: "Là tựa game nhập vai có chế độ nhiều người chơi do hãng Blizzard phát hành hoàn toàn miễn phí trên Epic. Game kể về hành trình của Alphen và Shionne trong cuộc chiến chống lại áp bức của thế lực thống trị." },
+        { id: "G42", name: "Code Vein", n: "N2", k: "K2", h: "H1", c: "C2", t: "T1", desc: "Là tựa game nhập vai có chế độ nhiều người chơi do hãng Blizzard phát hành trả phí trên Epic. Bạn vào vai Revenant, chiến đấu để sinh tồn trong thế giới hậu tận thế với quái vật và bí ẩn." },
+        { id: "G43", name: "Outward", n: "N2", k: "K2", h: "H2", c: "C1", t: "T1", desc: "Là tựa game nhập vai có chế độ nhiều người chơi do hãng Sony phát hành hoàn toàn miễn phí trên Epic. Kết hợp sinh tồn và phiêu lưu, nơi bạn phải khám phá thế giới, chế tạo vật phẩm và chiến đấu để sống sót." },
+        { id: "G44", name: "Dragon’s Dogma II", n: "N2", k: "K2", h: "H2", c: "C2", t: "T1", desc: "Là tựa game nhập vai có chế độ nhiều người chơi do hãng Sony phát hành trả phí trên Epic. Bạn sẽ chiến đấu với rồng và các sinh vật huyền thoại trong thế giới mở đầy thử thách." },
+        { id: "G45", name: "Borderlands 3", n: "N3", k: "K2", h: "H3", c: "C1", t: "T1", desc: "Là tựa game nhập vai có chế độ nhiều người chơi do hãng Garena phát hành hoàn toàn miễn phí trên Webs. Nổi bật với lối chơi bắn súng hành động, thu thập vũ khí và chiến đấu cùng bạn bè chống lại kẻ thù." },
+        { id: "G46", name: "Borderlands 2", n: "N3", k: "K2", h: "H3", c: "C2", t: "T1", desc: "Là tựa game nhập vai có chế độ nhiều người chơi do hãng Garena phát hành trả phí trên Webs. Tiếp tục hành trình săn loot, chiến đấu với kẻ thù và khám phá câu chuyện hài hước, kịch tính." },
+        { id: "G47", name: "The Outer Worlds", n: "N3", k: "K2", h: "H4", c: "C1", t: "T1", desc: "Là tựa game nhập vai có chế độ nhiều người chơi do hãng Tencent phát hành hoàn toàn miễn phí trên Webs. Nơi bạn phiêu lưu giữa các hành tinh, đưa ra lựa chọn ảnh hưởng đến số phận các phe phái và thuộc địa." },
+        { id: "G48", name: "Torchlight II", n: "N3", k: "K2", h: "H4", c: "C2", t: "T1", desc: "Là tựa game nhập vai có chế độ nhiều người chơi do hãng Tencent phát hành trả phí trên Webs. Nổi bật với lối chơi hành động trong ngục tối, chiến đấu với quái vật và thu thập vật phẩm để nâng cấp nhân vật." },
+        { id: "G49", name: "Mortal Kombat 11", n: "N1", k: "K1", h: "H1", c: "C1", t: "T4", desc: "Là tựa game đối kháng nhiều người chơi do hãng Blizzard phát hành hoàn toàn miễn phí trên Webs. Game mang đến các trận đấu kịch tính, những chiêu thức đặc trưng và các combo đỉnh cao trong series Mortal Kombat." },
+        { id: "G50", name: "Mortal Kombat 1", n: "N1", k: "K1", h: "H1", c: "C2", t: "T4", desc: "Là tựa game đối kháng chơi đơn do hãng Blizzard phát hành với phí trên Webs. Game tái hiện những trận đấu kinh điển, cho phép người chơi trải nghiệm các chiêu thức bạo lực nhưng đầy chiến thuật." },
+        { id: "G51", name: "Tekken 7", n: "N1", k: "K1", h: "H2", c: "C1", t: "T4", desc: "Là tựa game đối kháng nhiều người chơi do hãng Sony phát hành hoàn toàn miễn phí trên Webs. Bạn sẽ tham gia các trận đấu kỹ năng cao, sử dụng các combo và nhân vật đa dạng từ series Tekken." },
+        { id: "G52", name: "Tekken 8", n: "N1", k: "K1", h: "H2", c: "C2", t: "T4", desc: "Là tựa game đối kháng chơi đơn do hãng Sony phát hành với phí trên Webs. Game tiếp tục nâng cấp cơ chế chiến đấu, đồ họa và combo cho các nhân vật quen thuộc." },
+        { id: "G53", name: "Street Fighter V", n: "N1", k: "K1", h: "H3", c: "C1", t: "T4", desc: "Là tựa game đối kháng nhiều người chơi do hãng Garena phát hành hoàn toàn miễn phí trên Webs. Bạn sẽ chiến đấu với các nhân vật kinh điển của Street Fighter trong các trận đấu đối kháng gay cấn." },
+        { id: "G54", name: "Street Fighter 6", n: "N1", k: "K1", h: "H3", c: "C2", t: "T4", desc: "Là tựa game đối kháng chơi đơn do hãng Garena phát hành với phí trên Webs. Game mang đến cơ chế chiến đấu mới, các chiêu thức đặc trưng và trải nghiệm cốt truyện hấp dẫn." },
+        { id: "G55", name: "Super Smash Bros Ultimate", n: "N1", k: "K1", h: "H4", c: "C1", t: "T4", desc: "Là tựa game đối kháng nhiều người chơi do hãng Tencent phát hành hoàn toàn miễn phí trên Webs. Game kết hợp các nhân vật nổi tiếng từ nhiều vũ trụ khác nhau trong các trận chiến vui nhộn." },
+        { id: "G56", name: "Injustice 2", n: "N1", k: "K1", h: "H4", c: "C2", t: "T4", desc: "Là tựa game đối kháng chơi đơn do hãng Tencent phát hành với phí trên Webs. Game đưa bạn vào các trận chiến giữa các siêu anh hùng và ác nhân của vũ trụ DC với chiêu thức đặc trưng." },
+        { id: "G57", name: "Guilty Gear Strive", n: "N2", k: "K1", h: "H1", c: "C1", t: "T4", desc: "Là tựa game đối kháng nhiều người chơi do hãng Blizzard phát hành hoàn toàn miễn phí trên Steam. Game nổi bật với đồ họa anime, combo chiến đấu điêu luyện và tốc độ trận đấu cao." },
+        { id: "G58", name: "Dragon Ball FighterZ", n: "N2", k: "K1", h: "H1", c: "C2", t: "T4", desc: "Là tựa game đối kháng chơi đơn do hãng Blizzard phát hành với phí trên Steam. Bạn sẽ nhập vai các nhân vật Dragon Ball, sử dụng các kỹ năng chiến đấu mạnh mẽ và combo đặc sắc." },
+        { id: "G59", name: "Jump Force", n: "N2", k: "K1", h: "H2", c: "C1", t: "T4", desc: "Là tựa game đối kháng nhiều người chơi do hãng Sony phát hành hoàn toàn miễn phí trên Steam. Game tập hợp các nhân vật nổi tiếng từ các manga/anime, chiến đấu trong các trận đấu kịch tính." },
+        { id: "G60", name: "Naruto Shippuden: Ultimate Ninja Storm 4", n: "N2", k: "K1", h: "H2", c: "C2", t: "T4", desc: "Là tựa game đối kháng chơi đơn do hãng Sony phát hành với phí trên Steam. Game đưa bạn vào các trận chiến ninja, sử dụng kỹ năng đặc trưng và combo chiến đấu đẹp mắt." },
+        { id: "G61", name: "JoJo’s Bizarre Adventure: All-Star Battle R", n: "N2", k: "K1", h: "H3", c: "C1", t: "T4", desc: "Là tựa game đối kháng nhiều người chơi do hãng Garena phát hành hoàn toàn miễn phí trên Steam. Game mang đến các trận chiến phong cách JoJo với chiêu thức Stand đặc trưng." },
+        { id: "G62", name: "One Punch Man: A Hero Nobody Knows", n: "N2", k: "K1", h: "H3", c: "C2", t: "T4", desc: "Là tựa game đối kháng chơi đơn do hãng Garena phát hành với phí trên Steam. Bạn sẽ nhập vai các siêu anh hùng trong các trận đấu tốc độ cao, kết hợp kỹ năng và chiêu thức đặc trưng." },
+        { id: "G63", name: "Soulcalibur VI", n: "N2", k: "K1", h: "H4", c: "C1", t: "T4", desc: "Là tựa game đối kháng nhiều người chơi do hãng Tencent phát hành hoàn toàn miễn phí trên Steam. Game mang đến các trận đấu vũ khí đặc sắc, combo chiến đấu và kỹ năng linh hoạt." },
+        { id: "G64", name: "Dead or Alive 6", n: "N2", k: "K1", h: "H4", c: "C2", t: "T4", desc: "Là tựa game đối kháng chơi đơn do hãng Tencent phát hành với phí trên Steam. Game tái hiện các trận đấu tốc độ cao với combo điêu luyện và nhân vật đa dạng." },
+        { id: "G65", name: "Brawlhalla", n: "N3", k: "K1", h: "H1", c: "C1", t: "T4", desc: "Là tựa game đối kháng nhiều người chơi do hãng Blizzard phát hành hoàn toàn miễn phí trên Webs. Game mang đến các trận đấu vui nhộn, nơi các nhân vật chiến đấu với nhau trong các đấu trường đa dạng." },
+        { id: "G66", name: "MultiVersus", n: "N3", k: "K1", h: "H1", c: "C2", t: "T4", desc: "Là tựa game đối kháng chơi đơn do hãng Blizzard phát hành với phí trên Webs. Game kết hợp các nhân vật nổi tiếng từ nhiều thương hiệu Warner Bros trong các trận chiến đầy hành động." },
+        { id: "G67", name: "Power Rangers: Battle for the Grid", n: "N3", k: "K1", h: "H2", c: "C1", t: "T4", desc: "Là tựa game đối kháng nhiều người chơi do hãng Blizzard phát hành hoàn toàn miễn phí trên Webs. Bạn sẽ điều khiển các Power Rangers tham gia những trận chiến đầy hành động, kết hợp kỹ năng và vũ khí đặc trưng của từng nhân vật." },
+        { id: "G68", name: "For Honor", n: "N3", k: "K1", h: "H2", c: "C2", t: "T4", desc: "Là tựa game đối kháng nhiều người chơi do hãng Blizzard phát hành với phí trên Webs. Game đưa bạn vào thời trung cổ, chọn phe Hiệp sĩ, Viking hoặc Samurai để tham gia các trận chiến chiến thuật kịch tính." },
+        { id: "G69", name: "Chivalry 2", n: "N3", k: "K1", h: "H3", c: "C1", t: "T4", desc: "Là tựa game đối kháng nhiều người chơi do hãng Sony phát hành hoàn toàn miễn phí trên Webs. Bạn sẽ trải nghiệm các trận đấu trung cổ hoành tráng, chiến đấu bằng kiếm, cung tên và vũ khí chiến trường khác." },
+        { id: "G70", name: "WWE 2K23", n: "N3", k: "K1", h: "H3", c: "C2", t: "T4", desc: "Là tựa game thể thao đối kháng chơi đơn do hãng Sony phát hành với phí trên Webs. Game tái hiện các trận đấu đô vật WWE với kỹ năng chiến đấu và những pha biểu diễn mãn nhãn." },
+        { id: "G71", name: "WWE 2K24", n: "N3", k: "K1", h: "H4", c: "C1", t: "T4", desc: "Là tựa game thể thao đối kháng chơi đơn do hãng Garena phát hành hoàn toàn miễn phí trên Webs. Bạn sẽ tham gia giải đấu đô vật WWE, thực hiện các chiêu thức và combo đặc trưng của các siêu sao." },
+        { id: "G72", name: "EA Sports UFC 4", n: "N3", k: "K1", h: "H4", c: "C2", t: "T4", desc: "Là tựa game thể thao đối kháng chơi đơn do hãng Garena phát hành với phí trên Webs. Bạn sẽ tham gia các trận đấu MMA, phát triển kỹ năng chiến đấu và thi triển các combo tấn công mạnh mẽ." },
+        { id: "G73", name: "Skullgirls", n: "N1", k: "K2", h: "H1", c: "C1", t: "T4", desc: "Là tựa game đối kháng nhiều người chơi do hãng Tencent phát hành hoàn toàn miễn phí trên Webs. Game mang đến các nhân vật nữ với phong cách đồ họa hoạt hình và các combo chiến đấu đặc sắc." },
+        { id: "G74", name: "BlazBlue Cross Tag Battle", n: "N1", k: "K2", h: "H1", c: "C2", t: "T4", desc: "Là tựa game đối kháng nhiều người chơi do hãng Tencent phát hành với phí trên Webs. Game kết hợp nhiều vũ trụ anime để tạo ra các trận đấu đầy màu sắc và chiến thuật đa dạng." },
+        { id: "G75", name: "Melty Blood: Type Lumina", n: "N1", k: "K2", h: "H2", c: "C1", t: "T4", desc: "Là tựa game đối kháng chơi đơn do hãng Blizzard phát hành hoàn toàn miễn phí trên Steam. Bạn sẽ nhập vai các chiến binh từ series Melty Blood, chiến đấu với tốc độ cao và combo phức tạp." },
+        { id: "G76", name: "Nickelodeon All-Star Brawl", n: "N1", k: "K2", h: "H2", c: "C2", t: "T4", desc: "Là tựa game đối kháng nhiều người chơi do hãng Blizzard phát hành với phí trên Webs. Game cho phép bạn điều khiển các nhân vật hoạt hình nổi tiếng trong những trận đấu vui nhộn và đầy chiến thuật." },
+        { id: "G77", name: "Mortal Kombat X", n: "N1", k: "K2", h: "H3", c: "C1", t: "T4", desc: "Là tựa game đối kháng chơi đơn do hãng Sony phát hành hoàn toàn miễn phí trên Steam. Game đưa bạn vào các trận đấu bạo lực với kỹ năng đặc sắc và các chiêu thức kinh điển của series Mortal Kombat." },
+        { id: "G78", name: "Killer Instinct", n: "N1", k: "K2", h: "H3", c: "C2", t: "T4", desc: "Là tựa game đối kháng nhiều người chơi do hãng Sony phát hành với phí trên Steam. Game mang đến trải nghiệm chiến đấu nhanh nhẹn, combo đa dạng và các nhân vật độc đáo." },
+        { id: "G79", name: "Def Jam: Fight for NY", n: "N1", k: "K2", h: "H4", c: "C1", t: "T4", desc: "Là tựa game đối kháng chơi đơn do hãng Garena phát hành hoàn toàn miễn phí trên Steam. Bạn sẽ bước vào thế giới đường phố, chiến đấu trong các trận đấu hip-hop căng thẳng với kỹ năng chiến đấu linh hoạt." },
+        { id: "G80", name: "Gang Beasts", n: "N1", k: "K2", h: "H4", c: "C2", t: "T4", desc: "Là tựa game đối kháng nhiều người chơi do hãng Garena phát hành với phí trên Steam. Game mang đến những trận chiến vui nhộn, ngớ ngẩn giữa các nhân vật cao su trong môi trường 3D hài hước." },
+        { id: "G81", name: "Tainted Fate", n: "N2", k: "K1", h: "H1", c: "C1", t: "T4", desc: "Là tựa game đối kháng chơi đơn do hãng Tencent phát hành hoàn toàn miễn phí trên Steam. Bạn sẽ tham gia các trận đấu với cơ chế chiến đấu độc đáo và cốt truyện hấp dẫn." },
+        { id: "G82", name: "Kung Fu Strike", n: "N2", k: "K1", h: "H1", c: "C2", t: "T4", desc: "Là tựa game đối kháng chơi đơn do hãng Tencent phát hành với phí trên Steam. Game đưa bạn vào các trận chiến kung fu với kỹ năng linh hoạt và combo nhanh nhạy." },
+        { id: "G83", name: "Absolver", n: "N2", k: "K1", h: "H2", c: "C1", t: "T4", desc: "Là tựa game đối kháng nhiều người chơi do hãng Blizzard phát hành hoàn toàn miễn phí trên Steam. Bạn sẽ tham gia vào một thế giới mở, rèn luyện kỹ năng chiến đấu và thi đấu với người chơi khác." },
+        { id: "G84", name: "Sifu", n: "N2", k: "K1", h: "H2", c: "C2", t: "T4", desc: "Là tựa game đối kháng chơi đơn do hãng Blizzard phát hành với phí trên Steam. Game kể câu chuyện hành trình trả thù, sử dụng võ thuật Trung Hoa và cơ chế thời gian độc đáo trong chiến đấu." },
+        { id: "G85", name: "Lethal League Blaze", n: "N2", k: "K1", h: "H3", c: "C1", t: "T4", desc: "Là tựa game đối kháng nhiều người chơi do hãng Sony phát hành hoàn toàn miễn phí trên Steam. Game mang đến các trận đấu tốc độ cao, nơi bạn đánh bóng để hạ gục đối thủ với kỹ năng chính xác." },
+        { id: "G86", name: "Override: Mech City Brawl", n: "N2", k: "K1", h: "H3", c: "C2", t: "T4", desc: "Là tựa game đối kháng nhiều người chơi do hãng Sony phát hành với phí trên Steam. Bạn sẽ điều khiển những robot khổng lồ chiến đấu trong thành phố, phá hủy mọi thứ trên đường đi." },
+        { id: "G87", name: "My Hero One’s Justice 2", n: "N2", k: "K1", h: "H4", c: "C1", t: "T4", desc: "Là tựa game đối kháng chơi đơn do hãng Garena phát hành hoàn toàn miễn phí trên Steam. Game đưa bạn vào thế giới My Hero Academia, chiến đấu với các siêu anh hùng và ác nhân quen thuộc." },
+        { id: "G88", name: "Phantom Breaker: Omnia", n: "N2", k: "K1", h: "H4", c: "C2", t: "T4", desc: "Là tựa game đối kháng nhiều người chơi do hãng Garena phát hành với phí trên Steam. Bạn sẽ chiến đấu trong các trận đấu nhanh với các nhân vật anime đầy màu sắc và kỹ năng đặc sắc." },
+        { id: "G89", name: "One Piece: Burning Blood", n: "N3", k: "K1", h: "H1", c: "C1", t: "T4", desc: "Là tựa game đối kháng chơi đơn do hãng Tencent phát hành hoàn toàn miễn phí trên Steam. Game mang đến các trận chiến trong thế giới One Piece với các chiêu thức hải tặc độc đáo." },
+        { id: "G90", name: "Bleach: Brave Souls", n: "N3", k: "K1", h: "H1", c: "C2", t: "T4", desc: "Là tựa game đối kháng nhiều người chơi do hãng Tencent phát hành với phí trên Steam. Bạn sẽ chiến đấu với các nhân vật quen thuộc từ Bleach trong các trận đấu đầy kịch tính." },
+        { id: "G91", name: "Shrek SuperSlam", n: "N3", k: "K1", h: "H2", c: "C1", t: "T4", desc: "Là tựa game đối kháng nhiều người chơi do hãng Blizzard phát hành hoàn toàn miễn phí trên Webs. Game mang phong cách vui nhộn, nơi các nhân vật hoạt hình chiến đấu với nhau trong các đấu trường hài hước." },
+        { id: "G92", name: "Fight Night Champion", n: "N3", k: "K1", h: "H2", c: "C2", t: "T4", desc: "Là tựa game thể thao đối kháng chơi đơn do hãng Blizzard phát hành với phí trên Webs. Bạn sẽ trở thành một tay đấm chuyên nghiệp, thi đấu trong các trận boxing kịch tính và căng thẳng." },
+        { id: "G93", name: "Tekken Tag Tournament 2", n: "N3", k: "K1", h: "H3", c: "C1", t: "T4", desc: "Là tựa game đối kháng nhiều người chơi do hãng Sony phát hành hoàn toàn miễn phí trên Steam. Game mang đến cơ chế tag-team, nơi bạn phối hợp chiến đấu cùng đồng đội để hạ gục đối thủ." },
+        { id: "G94", name: "The King of Fighters XV", n: "N3", k: "K1", h: "H3", c: "C2", t: "T4", desc: "Là tựa game đối kháng chơi đơn do hãng Sony phát hành với phí trên Steam. Bạn sẽ tham gia giải đấu King of Fighters, sử dụng các combo đặc trưng và kỹ năng chiến đấu đa dạng." },
+        { id: "G95", name: "The King of Fighters XIV", n: "N3", k: "K1", h: "H4", c: "C1", t: "T4", desc: "Là tựa game đối kháng nhiều người chơi do hãng Garena phát hành hoàn toàn miễn phí trên Steam. Game mang đến các trận đấu hấp dẫn với các nhân vật quen thuộc từ series KOF." },
+        { id: "G96", name: "ARMS", n: "N3", k: "K1", h: "H4", c: "C2", t: "T4", desc: "Là tựa game đối kháng nhiều người chơi do hãng Garena phát hành với phí trên Webs. Bạn sẽ tham gia các trận đấu vui nhộn với cơ chế chiến đấu bằng tay kéo dài, sử dụng kỹ năng và phản xạ nhanh." },
+        { id: "G97", name: "FIFA 23", n: "N1", k: "K1", h: "H1", c: "C1", t: "T3", desc: "Là tựa game thể thao chơi đơn do hãng Blizzard phát hành hoàn toàn miễn phí trên Webs. Game tái hiện các trận đấu bóng đá sống động, với đội hình và chiến thuật chân thực." },
+        { id: "G98", name: "FIFA 24", n: "N1", k: "K1", h: "H1", c: "C2", t: "T3", desc: "Là tựa game thể thao chơi đơn do hãng Blizzard phát hành với phí trên Webs. Game nâng cấp đồ họa, cơ chế kiểm soát cầu thủ và mang đến trải nghiệm bóng đá chân thực hơn." },
+        { id: "G99", name: "eFootball", n: "N1", k: "K1", h: "H2", c: "C1", t: "T3", desc: "Là tựa game thể thao nhiều người chơi do hãng Sony phát hành hoàn toàn miễn phí trên Webs. Game mô phỏng các trận đấu bóng đá hiện đại với cơ chế điều khiển chính xác và các đội bóng nổi tiếng." },
+        { id: "G100", name: "PES 2021", n: "N1", k: "K1", h: "H2", c: "C2", t: "T3", desc: "Là tựa game thể thao chơi đơn do hãng Sony phát hành với phí trên Webs. Game tập trung vào trải nghiệm bóng đá chân thực, với các pha phối hợp và chiến thuật đa dạng." },
+        { id: "G101", name: "NBA 2K24", n: "N1", k: "K1", h: "H3", c: "C1", t: "T3", desc: "Là tựa game thể thao nhiều người chơi do hãng Garena phát hành hoàn toàn miễn phí trên Webs. Game đưa bạn vào các trận đấu bóng rổ sống động, điều khiển các ngôi sao NBA với kỹ năng và chiến thuật thực tế." },
+        { id: "G102", name: "NBA 2K23", n: "N1", k: "K1", h: "H3", c: "C2", t: "T3", desc: "Là tựa game thể thao chơi đơn do hãng Garena phát hành với phí trên Webs. Game nâng cấp cơ chế di chuyển, phòng thủ và dứt điểm, mang đến trải nghiệm NBA sống động." },
+        { id: "G103", name: "Madden NFL 24", n: "N1", k: "K1", h: "H4", c: "C1", t: "T3", desc: "Là tựa game thể thao nhiều người chơi do hãng Tencent phát hành hoàn toàn miễn phí trên Webs. Game mô phỏng các trận đấu bóng bầu dục Mỹ với chiến thuật phong phú và cơ chế kiểm soát cầu thủ chi tiết." },
+        { id: "G104", name: "UFC 4", n: "N1", k: "K1", h: "H4", c: "C2", t: "T3", desc: "Là tựa game thể thao chơi đơn do hãng Tencent phát hành với phí trên Webs. Bạn sẽ nhập vai các võ sĩ MMA trong những trận đấu kịch tính, thi triển các kỹ năng và combo đặc trưng." },
+        { id: "G105", name: "UFC 3", n: "N1", k: "K2", h: "H1", c: "C1", t: "T3", desc: "Là tựa game thể thao nhiều người chơi do hãng Blizzard phát hành hoàn toàn miễn phí trên Webs. Game mang đến trải nghiệm MMA sống động, với hệ thống combo và chiêu thức thực tế." },
+        { id: "G106", name: "Rocket League", n: "N1", k: "K2", h: "H1", c: "C2", t: "T3", desc: "Là tựa game thể thao nhiều người chơi do hãng Blizzard phát hành với phí trên Webs. Game kết hợp bóng đá và xe hơi, nơi bạn sử dụng ô tô để ghi bàn trong các trận đấu tốc độ cao." },
+        { id: "G107", name: "Forza Horizon 4", n: "N1", k: "K2", h: "H2", c: "C1", t: "T3", desc: "Là tựa game đua xe chơi đơn do hãng Sony phát hành hoàn toàn miễn phí trên Webs. Bạn sẽ trải nghiệm các đường đua mở, xe đa dạng và môi trường chi tiết theo mùa." },
+        { id: "G108", name: "Forza Horizon 5", n: "N1", k: "K2", h: "H2", c: "C2", t: "T3", desc: "Là tựa game đua xe nhiều người chơi do hãng Sony phát hành với phí trên Webs. Game nâng cấp đồ họa, cơ chế lái xe và mang đến các sự kiện đua xe hoành tráng." },
+        { id: "G109", name: "Gran Turismo 7", n: "N1", k: "K2", h: "H3", c: "C1", t: "T3", desc: "Là tựa game đua xe chơi đơn do hãng Garena phát hành hoàn toàn miễn phí trên Webs. Game tái hiện các loại xe hơi và đường đua thực tế với cơ chế lái xe chân thực." },
+        { id: "G110", name: "Need for Speed Heat", n: "N1", k: "K2", h: "H3", c: "C2", t: "T3", desc: "Là tựa game đua xe nhiều người chơi do hãng Garena phát hành với phí trên Webs. Bạn sẽ tham gia các cuộc đua đường phố với xe đa dạng, tốc độ cao và cảnh quan thành phố chi tiết." },
+        { id: "G111", name: "Need for Speed Unbound", n: "N1", k: "K2", h: "H4", c: "C1", t: "T3", desc: "Là tựa game đua xe chơi đơn do hãng Tencent phát hành hoàn toàn miễn phí trên Webs. Game kết hợp đua xe tốc độ cao với phong cách đồ họa độc đáo, đem đến trải nghiệm đường phố đầy màu sắc." },
+        { id: "G112", name: "The Crew 2", n: "N1", k: "K2", h: "H4", c: "C2", t: "T3", desc: "Là tựa game đua xe nhiều người chơi do hãng Tencent phát hành với phí trên Webs. Bạn sẽ tham gia các cuộc đua đa phương tiện, từ ô tô đến thuyền và máy bay trong môi trường mở rộng lớn." },
+        { id: "G113", name: "The Crew Motorfest", n: "N2", k: "K1", h: "H1", c: "C1", t: "T3", desc: "Là tựa game đua xe chơi đơn do hãng Blizzard phát hành hoàn toàn miễn phí trên Webs. Game tái hiện các giải đua xe quốc tế, cho phép bạn trải nghiệm đa dạng loại xe và thử thách đường đua khác nhau." },
+        { id: "G114", name: "Trackmania", n: "N2", k: "K1", h: "H1", c: "C2", t: "T3", desc: "Là tựa game đua xe nhiều người chơi do hãng Blizzard phát hành với phí trên Webs. Game mang đến những đường đua khó nhằn, tốc độ cao và cơ chế sáng tạo đường đua độc đáo." },
+        { id: "G115", name: "Mario Kart 8 Deluxe", n: "N2", k: "K1", h: "H2", c: "C1", t: "T3", desc: "Là tựa game đua xe chơi đơn do hãng Sony phát hành hoàn toàn miễn phí trên Webs. Game kết hợp đua xe và các vật phẩm đặc biệt, mang đến những trận đấu vui nhộn và căng thẳng." },
+        { id: "G116", name: "Tony Hawk’s Pro Skater 1+2", n: "N2", k: "K1", h: "H2", c: "C2", t: "T3", desc: "Là tựa game thể thao nhiều người chơi do hãng Sony phát hành với phí trên Webs. Bạn sẽ thực hiện các pha trượt ván điêu luyện, combo đặc sắc và tham gia các giải đấu skateboard." },
+        { id: "G117", name: "Golf With Your Friends", n: "N2", k: "K1", h: "H3", c: "C1", t: "T3", desc: "Là tựa game thể thao nhiều người chơi do hãng Garena phát hành hoàn toàn miễn phí trên Webs. Game mang đến trải nghiệm golf vui nhộn, nơi bạn và bạn bè thi đấu trên các sân golf độc đáo." },
+        { id: "G118", name: "Wii Sports", n: "N2", k: "K1", h: "H3", c: "C2", t: "T3", desc: "Là tựa game thể thao chơi đơn do hãng Garena phát hành với phí trên Webs. Game tái hiện nhiều môn thể thao như tennis, bowling, golf với cơ chế điều khiển dễ chơi và vui nhộn." },
+        { id: "G119", name: "Wii Sports Resort", n: "N2", k: "K1", h: "H4", c: "C1", t: "T3", desc: "Là tựa game thể thao nhiều người chơi do hãng Tencent phát hành hoàn toàn miễn phí trên Webs. Game bổ sung nhiều môn thể thao mới, với cơ chế điều khiển cảm ứng độc đáo và vui nhộn." },
+        { id: "G120", name: "Olympic Games Tokyo 2020", n: "N2", k: "K1", h: "H4", c: "C2", t: "T3", desc: "Là tựa game thể thao chơi đơn do hãng Tencent phát hành với phí trên Webs. Game mô phỏng các môn thi Olympic, từ điền kinh đến bơi lội, mang đến trải nghiệm thi đấu chân thực." },
+        { id: "G121", name: "MLB The Show 23", n: "N2", k: "K2", h: "H1", c: "C1", t: "T3", desc: "Là tựa game thể thao chơi đơn do hãng Blizzard phát hành hoàn toàn miễn phí trên Webs. Bạn sẽ tham gia các trận đấu bóng chày MLB với cơ chế điều khiển cầu thủ và pitching chính xác." },
+        { id: "G122", name: "MLB The Show 24", n: "N2", k: "K2", h: "H1", c: "C2", t: "T3", desc: "Là tựa game thể thao chơi đơn do hãng Blizzard phát hành với phí trên Webs. Game nâng cấp đồ họa, cơ chế điều khiển và mang đến trải nghiệm bóng chày chân thực hơn." },
+        { id: "G123", name: "WWE 2K24", n: "N2", k: "K2", h: "H2", c: "C1", t: "T3", desc: "Là tựa game thể thao nhiều người chơi do hãng Sony phát hành hoàn toàn miễn phí trên Webs. Bạn sẽ tham gia các trận đấu đô vật WWE, thực hiện các chiêu thức đặc trưng và combo mãn nhãn." },
+        { id: "G124", name: "WWE 2K23", n: "N2", k: "K2", h: "H2", c: "C2", t: "T3", desc: "Là tựa game thể thao chơi đơn do hãng Sony phát hành với phí trên Webs. Game tái hiện các trận đấu đô vật hấp dẫn, với kỹ năng chiến đấu và màn trình diễn sinh động." },
+        { id: "G125", name: "Football Manager 2024", n: "N2", k: "K2", h: "H3", c: "C1", t: "T3", desc: "Là tựa game thể thao nhiều người chơi do hãng Garena phát hành hoàn toàn miễn phí trên Webs. Bạn sẽ quản lý một đội bóng, xây dựng chiến thuật và đưa đội bóng đến thành công." },
+        { id: "G126", name: "Football Manager 2023", n: "N2", k: "K2", h: "H3", c: "C2", t: "T3", desc: "Là tựa game thể thao chơi đơn do hãng Garena phát hành với phí trên Webs. Game tập trung vào việc quản lý cầu thủ, chiến thuật và các trận đấu chuyên nghiệp." },
+        { id: "G127", name: "F1 23", n: "N2", k: "K2", h: "H4", c: "C1", t: "T3", desc: "Là tựa game đua xe nhiều người chơi do hãng Tencent phát hành hoàn toàn miễn phí trên Webs. Bạn sẽ tham gia các chặng đua F1 với xe thực tế, cơ chế điều khiển chân thực và các giải đấu hấp dẫn." },
+        { id: "G128", name: "F1 24", n: "N2", k: "K2", h: "H4", c: "C2", t: "T3", desc: "Là tựa game đua xe chơi đơn do hãng Tencent phát hành với phí trên Webs. Game nâng cấp đồ họa, vật lý xe và mang đến trải nghiệm đua xe F1 sống động." },
+        { id: "G129", name: "Ride 4", n: "N3", k: "K1", h: "H1", c: "C1", t: "T3", desc: "Là tựa game đua xe mô tô nhiều người chơi do hãng Blizzard phát hành hoàn toàn miễn phí trên Webs. Game tái hiện các đường đua mô tô quốc tế với cơ chế lái xe chân thực." },
+        { id: "G130", name: "Ride 5", n: "N3", k: "K1", h: "H1", c: "C2", t: "T3", desc: "Là tựa game đua xe mô tô chơi đơn do hãng Blizzard phát hành với phí trên Webs. Game nâng cấp các mẫu xe, đường đua và trải nghiệm tốc độ cực kỳ sống động." },
+        { id: "G131", name: "NBA Live 19", n: "N3", k: "K1", h: "H2", c: "C1", t: "T3", desc: "Là tựa game thể thao chơi đơn do hãng Sony phát hành hoàn toàn miễn phí trên Webs. Game mang đến các trận đấu NBA sống động, với cơ chế điều khiển và chiến thuật thực tế." },
+        { id: "G132", name: "Steep", n: "N3", k: "K1", h: "H2", c: "C2", t: "T3", desc: "Là tựa game thể thao nhiều người chơi do hãng Sony phát hành với phí trên Webs. Bạn sẽ tham gia các môn thể thao mạo hiểm như trượt tuyết, dù lượn và nhảy ván trên các địa hình rộng lớn." },
+        { id: "G133", name: "Riders Republic", n: "N3", k: "K1", h: "H3", c: "C1", t: "T3", desc: "Là tựa game thể thao nhiều người chơi do hãng Garena phát hành hoàn toàn miễn phí trên Webs. Game cho phép bạn trải nghiệm đa dạng môn thể thao mạo hiểm, từ xe đạp địa hình đến trượt tuyết và skateboard." },
+        { id: "G134", name: "SSX", n: "N3", k: "K1", h: "H3", c: "C2", t: "T3", desc: "Là tựa game thể thao chơi đơn do hãng Garena phát hành với phí trên Webs. Game tập trung vào trượt tuyết tốc độ cao, các combo điêu luyện và thử thách địa hình phức tạp." },
+        { id: "G135", name: "Top Spin 4", n: "N3", k: "K1", h: "H4", c: "C1", t: "T3", desc: "Là tựa game thể thao nhiều người chơi do hãng Tencent phát hành hoàn toàn miễn phí trên Webs. Game mô phỏng các trận đấu tennis chuyên nghiệp với cơ chế điều khiển cầu thủ chi tiết." },
+        { id: "G136", name: "Top Spin 2K25", n: "N3", k: "K1", h: "H4", c: "C2", t: "T3", desc: "Là tựa game thể thao chơi đơn do hãng Tencent phát hành với phí trên Webs. Game nâng cấp đồ họa, cơ chế kiểm soát cầu thủ và mang đến trải nghiệm tennis chân thực." },
+        { id: "G137", name: "Virtua Tennis 4", n: "N3", k: "K2", h: "H1", c: "C1", t: "T3", desc: "Là tựa game thể thao nhiều người chơi do hãng Blizzard phát hành hoàn toàn miễn phí trên Webs. Game mang đến các trận đấu tennis kịch tính với các kỹ năng đặc trưng của từng tay vợt." },
+        { id: "G138", name: "Tennis World Tour 2", n: "N3", k: "K2", h: "H1", c: "C2", t: "T3", desc: "Là tựa game thể thao chơi đơn do hãng Blizzard phát hành với phí trên Webs. Game tập trung vào trải nghiệm tennis chân thực, với cơ chế điều khiển và chiến thuật đa dạng." },
+        { id: "G139", name: "PGA Tour 2K23", n: "N3", k: "K2", h: "H2", c: "C1", t: "T3", desc: "Là tựa game thể thao nhiều người chơi do hãng Sony phát hành hoàn toàn miễn phí trên Webs. Bạn sẽ tham gia các giải golf chuyên nghiệp, thực hiện các cú đánh chính xác và quản lý chiến thuật chơi." },
+        { id: "G140", name: "PGA Tour 2K24", n: "N3", k: "K2", h: "H2", c: "C2", t: "T3", desc: "Là tựa game thể thao chơi đơn do hãng Sony phát hành với phí trên Webs. Game nâng cấp đồ họa, cơ chế swing và trải nghiệm golf chân thực hơn." },
+        { id: "G141", name: "Big Rumble Boxing Creed", n: "N3", k: "K2", h: "H3", c: "C1", t: "T3", desc: "Là tựa game thể thao nhiều người chơi do hãng Garena phát hành hoàn toàn miễn phí trên Webs. Game mang đến các trận đấu boxing kịch tính, nơi bạn thực hiện các combo và kỹ năng chiến đấu đặc trưng." },
+        { id: "G142", name: "Hockey NHL 23", n: "N3", k: "K2", h: "H3", c: "C2", t: "T3", desc: "Là tựa game thể thao chơi đơn do hãng Garena phát hành với phí trên Webs. Game tái hiện các trận đấu hockey chuyên nghiệp, điều khiển cầu thủ và chiến thuật chân thực." },
+        { id: "G143", name: "Hockey NHL 24", n: "N3", k: "K2", h: "H4", c: "C1", t: "T3", desc: "Là tựa game thể thao nhiều người chơi do hãng Tencent phát hành hoàn toàn miễn phí trên Webs. Game nâng cấp cơ chế điều khiển, chiến thuật và trải nghiệm trận đấu sống động." },
+        { id: "G144", name: "Blood Bowl 3", n: "N3", k: "K2", h: "H4", c: "C2", t: "T3", desc: "Là tựa game thể thao chiến thuật chơi đơn do hãng Tencent phát hành với phí trên Webs. Game kết hợp bóng bầu dục và chiến thuật giả tưởng, mang đến các trận đấu căng thẳng và thú vị." },
+        { id: "G145", name: "StarCraft II", n: "N1", k: "K1", h: "H1", c: "C1", t: "T2", desc: "Là tựa game chiến thuật nhiều người chơi do hãng Blizzard phát hành hoàn toàn miễn phí trên Webs. Game mang đến các trận chiến ngoài hành tinh với ba chủng tộc và chiến thuật đa dạng." },
+        { id: "G146", name: "Warcraft III", n: "N1", k: "K1", h: "H1", c: "C2", t: "T2", desc: "Là tựa game chiến thuật chơi đơn do hãng Blizzard phát hành với phí trên Webs. Bạn sẽ tham gia vào các trận chiến giả tưởng, quản lý tài nguyên và điều khiển quân đội trong các nhiệm vụ kịch tính." },
+        { id: "G147", name: "Age of Empires II", n: "N1", k: "K1", h: "H2", c: "C1", t: "T2", desc: "Là tựa game chiến thuật nhiều người chơi do hãng Sony phát hành hoàn toàn miễn phí trên Webs. Game đưa bạn vào các trận chiến lịch sử, xây dựng đế chế và phát triển quân đội chiến lược." },
+        { id: "G148", name: "Age of Empires IV", n: "N1", k: "K1", h: "H2", c: "C2", t: "T2", desc: "Là tựa game chiến thuật chơi đơn do hãng Sony phát hành với phí trên Webs. Game nâng cấp đồ họa, cơ chế chiến đấu và mang đến trải nghiệm xây dựng đế chế chân thực." },
+        { id: "G149", name: "Total War: Three Kingdoms", n: "N1", k: "K1", h: "H3", c: "C1", t: "T2", desc: "Là tựa game chiến thuật nhiều người chơi do hãng Garena phát hành hoàn toàn miễn phí trên Webs. Game tái hiện các trận chiến Trung Quốc cổ đại, quản lý quân đội và chiến lược chính trị." },
+        { id: "G150", name: "Total War: Warhammer III", n: "N1", k: "K1", h: "H3", c: "C2", t: "T2", desc: "Là tựa game chiến thuật chơi đơn do hãng Garena phát hành với phí trên Webs. Game kết hợp chiến lược thời gian thực và yếu tố fantasy, đưa bạn vào các trận chiến hoành tráng giữa các chủng tộc." },
+        { id: "G151", name: "XCOM 2", n: "N1", k: "K1", h: "H4", c: "C1", t: "T2", desc: "Là tựa game chiến thuật nhiều người chơi do hãng Tencent phát hành hoàn toàn miễn phí trên Webs. Game mang đến các trận chiến chống lại người ngoài hành tinh, với chiến thuật và quản lý đội quân tinh nhuệ." },
+        { id: "G152", name: "XCOM: Enemy Unknown", n: "N1", k: "K1", h: "H4", c: "C2", t: "T2", desc: "Là tựa game chiến thuật chơi đơn do hãng Tencent phát hành với phí trên Webs. Game tái hiện các trận chiến chống người ngoài hành tinh, kết hợp chiến thuật, nâng cấp và quản lý tài nguyên." },
+        { id: "G153", name: "Civilization VI", n: "N1", k: "K2", h: "H1", c: "C1", t: "T2", desc: "Là tựa game chiến thuật nhiều người chơi do hãng Blizzard phát hành hoàn toàn miễn phí trên Webs. Game đưa bạn xây dựng đế chế từ thời cổ đại đến hiện đại, quản lý kinh tế, quân sự và ngoại giao." },
+        { id: "G154", name: "Civilization V", n: "N1", k: "K2", h: "H1", c: "C2", t: "T2", desc: "Là tựa game chiến thuật chơi đơn do hãng Blizzard phát hành với phí trên Webs. Game tập trung vào phát triển đế chế, chiến thuật quân sự và quản lý tài nguyên qua các thời kỳ lịch sử." },
+        { id: "G155", name: "Cities: Skylines", n: "N1", k: "K2", h: "H2", c: "C1", t: "T2", desc: "Là tựa game mô phỏng xây dựng thành phố nhiều người chơi do hãng Sony phát hành hoàn toàn miễn phí trên Webs. Game cho phép bạn quản lý giao thông, dịch vụ và phát triển đô thị linh hoạt." },
+        { id: "G156", name: "SimCity", n: "N1", k: "K2", h: "H2", c: "C2", t: "T2", desc: "Là tựa game mô phỏng xây dựng thành phố chơi đơn do hãng Sony phát hành với phí trên Webs. Game tái hiện việc xây dựng và quản lý thành phố, cân bằng ngân sách, dân cư và hạ tầng." },
+        { id: "G157", name: "Company of Heroes 2", n: "N1", k: "K2", h: "H3", c: "C1", t: "T2", desc: "Là tựa game chiến thuật nhiều người chơi do hãng Garena phát hành hoàn toàn miễn phí trên Webs. Game đưa bạn vào các trận chiến Thế chiến II, quản lý quân đội và chiến thuật trên nhiều mặt trận." },
+        { id: "G158", name: "Company of Heroes 3", n: "N1", k: "K2", h: "H3", c: "C2", t: "T2", desc: "Là tựa game chiến thuật chơi đơn do hãng Garena phát hành với phí trên Webs. Game nâng cấp cơ chế chiến đấu, đồ họa và mang đến trải nghiệm chiến tranh sống động." },
+        { id: "G159", name: "Hearts of Iron IV", n: "N1", k: "K2", h: "H4", c: "C1", t: "T2", desc: "Là tựa game chiến thuật nhiều người chơi do hãng Tencent phát hành hoàn toàn miễn phí trên Webs. Bạn sẽ quản lý quốc gia trong Thế chiến II, đưa ra các quyết định quân sự, kinh tế và ngoại giao." },
+        { id: "G160", name: "Europa Universalis IV", n: "N1", k: "K2", h: "H4", c: "C2", t: "T2", desc: "Là tựa game chiến thuật chơi đơn do hãng Tencent phát hành với phí trên Webs. Game tập trung vào quản lý quốc gia từ thời Trung cổ đến thời hiện đại, với chiến lược ngoại giao và quân sự phức tạp." },
+        { id: "G161", name: "Crusader Kings III", n: "N2", k: "K1", h: "H1", c: "C1", t: "T2", desc: "Là tựa game chiến thuật nhiều người chơi do hãng Blizzard phát hành hoàn toàn miễn phí trên Webs. Game mô phỏng quyền lực và chính trị, nơi bạn quản lý dòng tộc, quân đội và các mối quan hệ phức tạp." },
+        { id: "G162", name: "Stellaris", n: "N2", k: "K1", h: "H1", c: "C2", t: "T2", desc: "Là tựa game chiến thuật chơi đơn do hãng Blizzard phát hành với phí trên Webs. Game đưa bạn vào vũ trụ rộng lớn, khám phá các hành tinh, quản lý đế chế và tiến hành các trận chiến ngoài không gian." },
+        { id: "G163", name: "Command & Conquer: Red Alert 3", n: "N1", k: "K1", h: "H1", c: "C2", t: "T2", desc: "Là tựa game chiến thuật nhiều người chơi do hãng Sony phát hành hoàn toàn miễn phí trên Webs. Game mang đến các trận chiến giả tưởng với nhiều phe phái, cơ chế xây dựng và chiến thuật đa dạng." },
+        { id: "G164", name: "Command & Conquer: Generals", n: "N1", k: "K1", h: "H1", c: "C1", t: "T2", desc: "Là tựa game chiến thuật chơi đơn do hãng Sony phát hành với phí trên Webs. Game tập trung vào chiến tranh hiện đại, quản lý quân đội, xây dựng căn cứ và chiến lược tấn công." },
+        { id: "G165", name: "Halo Wars 2", n: "N1", k: "K1", h: "H2", c: "C2", t: "T2", desc: "Là tựa game chiến thuật nhiều người chơi do hãng Garena phát hành hoàn toàn miễn phí trên Webs. Game đưa bạn vào các trận chiến trong vũ trụ Halo, điều khiển các đơn vị quân sự đặc trưng và chiến lược hoành tráng." },
+        { id: "G166", name: "Warhammer 40K: Darktide", n: "N1", k: "K1", h: "H2", c: "C1", t: "T2", desc: "Là tựa game chiến thuật chơi đơn do hãng Garena phát hành với phí trên Webs. Game kết hợp yếu tố bắn súng và chiến thuật, đưa người chơi vào các trận chiến trong vũ trụ Warhammer 40K." },
+        { id: "G167", name: "Warhammer 40K: Dawn of War III", n: "N1", k: "K1", h: "H3", c: "C2", t: "T2", desc: "Là tựa game chiến thuật nhiều người chơi do hãng Tencent phát hành hoàn toàn miễn phí trên Webs. Game mang đến các trận chiến hoành tráng giữa các phe phái trong vũ trụ Warhammer, kết hợp quản lý tài nguyên và chiến thuật." },
+        { id: "G168", name: "RimWorld", n: "N1", k: "K1", h: "H3", c: "C1", t: "T2", desc: "Là tựa game mô phỏng sinh tồn chơi đơn do hãng Tencent phát hành với phí trên Webs. Bạn sẽ quản lý một nhóm người sống trên hành tinh xa lạ, xây dựng căn cứ và đối phó với các mối nguy hiểm." },
+        { id: "G169", name: "Oxygen Not Included", n: "N1", k: "K1", h: "H4", c: "C2", t: "T2", desc: "Là tựa game mô phỏng sinh tồn nhiều người chơi do hãng Blizzard phát hành hoàn toàn miễn phí trên Webs. Game đưa bạn quản lý các thuộc địa ngầm, kiểm soát tài nguyên và duy trì sự sống cho dân cư." },
+        { id: "G170", name: "They Are Billions", n: "N1", k: "K1", h: "H4", c: "C1", t: "T2", desc: "Là tựa game chiến thuật sinh tồn chơi đơn do hãng Blizzard phát hành với phí trên Webs. Game tập trung vào xây dựng căn cứ, quản lý tài nguyên và phòng chống đàn zombie đông đảo." },
+        { id: "G171", name: "Frostpunk", n: "N2", k: "K1", h: "H1", c: "C1", t: "T2", desc: "Là tựa game chiến thuật sinh tồn nhiều người chơi do hãng Sony phát hành hoàn toàn miễn phí trên Webs. Bạn sẽ điều hành thành phố trong bối cảnh băng giá, quản lý nguồn lực và ra quyết định sinh tồn khó khăn." },
+        { id: "G172", name: "Frostpunk 2", n: "N2", k: "K1", h: "H1", c: "C2", t: "T2", desc: "Là tựa game chiến thuật sinh tồn chơi đơn do hãng Sony phát hành với phí trên Webs. Game mở rộng các yếu tố quản lý thành phố và quyết định đạo đức trong bối cảnh lạnh giá khắc nghiệt." },
+        { id: "G173", name: "Northgard", n: "N2", k: "K1", h: "H2", c: "C1", t: "T2", desc: "Là tựa game chiến thuật nhiều người chơi do hãng Garena phát hành hoàn toàn miễn phí trên Webs. Bạn sẽ điều khiển một bộ tộc Viking, khám phá lãnh thổ và chiến đấu để sinh tồn và phát triển." },
+        { id: "G174", name: "Banished", n: "N2", k: "K1", h: "H2", c: "C2", t: "T2", desc: "Là tựa game chiến thuật sinh tồn chơi đơn do hãng Garena phát hành với phí trên Webs. Game tập trung vào xây dựng cộng đồng, quản lý dân cư và tài nguyên trong môi trường khắc nghiệt." },
+        { id: "G175", name: "Planet Zoo", n: "N2", k: "K1", h: "H3", c: "C1", t: "T2", desc: "Là tựa game mô phỏng quản lý nhiều người chơi do hãng Tencent phát hành hoàn toàn miễn phí trên Webs. Bạn sẽ xây dựng và quản lý sở thú, chăm sóc động vật và thu hút khách tham quan." },
+        { id: "G176", name: "Zoo Tycoon", n: "N2", k: "K1", h: "H3", c: "C2", t: "T2", desc: "Là tựa game mô phỏng quản lý chơi đơn do hãng Tencent phát hành với phí trên Webs. Game tập trung vào việc xây dựng sở thú, chăm sóc động vật và quản lý tài chính hiệu quả." },
+        { id: "G177", name: "Factorio", n: "N2", k: "K1", h: "H4", c: "C1", t: "T2", desc: "Là tựa game mô phỏng quản lý nhiều người chơi do hãng Blizzard phát hành hoàn toàn miễn phí trên Webs. Bạn sẽ xây dựng các dây chuyền sản xuất, quản lý tài nguyên và tự động hóa cơ chế vận hành." },
+        { id: "G178", name: "Satisfactory", n: "N2", k: "K1", h: "H4", c: "C2", t: "T2", desc: "Là tựa game mô phỏng quản lý chơi đơn do hãng Blizzard phát hành với phí trên Webs. Game mở rộng cơ chế tự động hóa, xây dựng nhà máy và quản lý tài nguyên phức tạp." },
+        { id: "G179", name: "Dota Underlords", n: "N3", k: "K2", h: "H1", c: "C1", t: "T2", desc: "Là tựa game chiến thuật nhiều người chơi do hãng Sony phát hành hoàn toàn miễn phí trên Webs. Game kết hợp chiến thuật tự động với các anh hùng và kỹ năng đặc trưng trong vũ trụ Dota." },
+        { id: "G180", name: "Teamfight Tactics", n: "N3", k: "K2", h: "H1", c: "C2", t: "T2", desc: "Là tựa game chiến thuật nhiều người chơi do hãng Sony phát hành với phí trên Webs. Game tập trung vào xếp đội hình tự động, nâng cấp tướng và chiến lược để chiến thắng đối thủ." },
+        { id: "G181", name: "Auto Chess", n: "N3", k: "K2", h: "H2", c: "C1", t: "T2", desc: "Là tựa game chiến thuật nhiều người chơi do hãng Garena phát hành hoàn toàn miễn phí trên Webs. Game mang đến trải nghiệm xếp đội hình tự động, kết hợp chiến thuật và nâng cấp quân cờ đa dạng." },
+        { id: "G182", name: "Bloons TD 6", n: "N3", k: "K2", h: "H2", c: "C2", t: "T2", desc: "Là tựa game chiến thuật phòng thủ chơi đơn do hãng Garena phát hành với phí trên Webs. Game tái hiện các trận đấu phòng thủ với quân cờ đa dạng và cấp độ tăng dần thử thách." },
+        { id: "G183", name: "Kingdom Rush", n: "N3", k: "K2", h: "H3", c: "C1", t: "T2", desc: "Là tựa game chiến thuật phòng thủ nhiều người chơi do hãng Tencent phát hành hoàn toàn miễn phí trên Webs. Game mang đến các trận chiến phòng thủ tháp với các chiến thuật đa dạng và cấp độ thử thách tăng dần." },
+        { id: "G184", name: "Clash Royale", n: "N3", k: "K2", h: "H3", c: "C2", t: "T2", desc: "Là tựa game chiến thuật nhiều người chơi do hãng Tencent phát hành với phí trên Webs. Bạn sẽ chiến đấu trong các trận đấu thời gian thực, sử dụng thẻ bài và chiến thuật để hạ gục đối thủ." },
+        { id: "G185", name: "Clash of Clans", n: "N3", k: "K2", h: "H4", c: "C1", t: "T2", desc: "Là tựa game chiến thuật nhiều người chơi do hãng Blizzard phát hành hoàn toàn miễn phí trên Webs. Game kết hợp xây dựng làng, huấn luyện quân đội và tấn công các làng khác để mở rộng lãnh thổ." },
+        { id: "G186", name: "Boom Beach", n: "N3", k: "K2", h: "H4", c: "C2", t: "T2", desc: "Là tựa game chiến thuật nhiều người chơi do hãng Blizzard phát hành với phí trên Webs. Bạn sẽ tiến hành các cuộc đột kích trên đảo, xây dựng căn cứ và quản lý quân đội chiến đấu." },
+        { id: "G187", name: "War Robots", n: "N1", k: "K2", h: "H1", c: "C1", t: "T2", desc: "Là tựa game bắn súng nhiều người chơi do hãng Sony phát hành hoàn toàn miễn phí trên Webs. Game tái hiện các trận chiến robot tốc độ cao, nơi bạn điều khiển robot với vũ khí đa dạng." },
+        { id: "G188", name: "Battle Cats", n: "N1", k: "K2", h: "H1", c: "C2", t: "T2", desc: "Là tựa game chiến thuật nhiều người chơi do hãng Sony phát hành với phí trên Webs. Game mang đến trải nghiệm chiến đấu vui nhộn với đội quân mèo chống lại các kẻ thù đa dạng." },
+        { id: "G189", name: "Plague Inc", n: "N1", k: "K2", h: "H2", c: "C1", t: "T2", desc: "Là tựa game mô phỏng chiến thuật chơi đơn do hãng Garena phát hành hoàn toàn miễn phí trên Webs. Game đưa bạn vào vai một mầm bệnh, quản lý sự lây lan và tiến hóa để chinh phục thế giới." },
+        { id: "G190", name: "Into the Breach", n: "N1", k: "K2", h: "H2", c: "C2", t: "T2", desc: "Là tựa game chiến thuật chơi đơn do hãng Garena phát hành với phí trên Webs. Game tập trung vào chiến thuật theo lượt, quản lý các mechs để bảo vệ thế giới khỏi quái vật khổng lồ." },
+        { id: "G191", name: "Star Wars Empire at War", n: "N1", k: "K2", h: "H3", c: "C1", t: "T2", desc: "Là tựa game chiến thuật nhiều người chơi do hãng Tencent phát hành hoàn toàn miễn phí trên Webs. Game tái hiện các trận chiến trong vũ trụ Star Wars, quản lý hạm đội và chiến thuật quân sự." },
+        { id: "G192", name: "Total War Rome II", n: "N1", k: "K2", h: "H3", c: "C2", t: "T2", desc: "Là tựa game chiến thuật chơi đơn do hãng Tencent phát hành với phí trên Webs. Game đưa bạn vào các trận chiến thời La Mã, quản lý quân đội, thành trì và chiến lược ngoại giao." }
+    ];
+
+    // --- 2. ADMIN PLAYLIST (GIỮ NGUYÊN) ---
+    const adminPlaylist = [{ title: "League of Legends Theme", src: "music/song1.mp3" }, { title: "Cyberpunk City", src: "music/song2.mp3" }];
+    let currentTrack = 0;
+    const audioPlayer = document.getElementById('audio-player');
+    const songNameEl = document.getElementById('song-name');
+    const playIcon = document.getElementById('play-icon');
+    const visualizer = document.getElementById('visualizer');
+    const musicWidget = document.getElementById('music-widget');
+
+    function loadTrack(idx) {
+        if(adminPlaylist.length > 0) { songNameEl.innerText = adminPlaylist[idx].title; audioPlayer.src = adminPlaylist[idx].src; }
+        else { songNameEl.innerText = "Chưa có nhạc trong code!"; }
+    }
+    function togglePlay() {
+        playSfx('click');
+        if(audioPlayer.paused) { audioPlayer.play(); playIcon.className = "fa-solid fa-pause"; startVisualizer(); } 
+        else { audioPlayer.pause(); playIcon.className = "fa-solid fa-play"; stopVisualizer(); }
+    }
+    function nextTrack() { playSfx('click'); currentTrack = (currentTrack+1)%adminPlaylist.length; loadTrack(currentTrack); togglePlay(); }
+    function prevTrack() { playSfx('click'); currentTrack = (currentTrack-1 + adminPlaylist.length)%adminPlaylist.length; loadTrack(currentTrack); togglePlay(); }
+    
+    let vizInterval;
+    function startVisualizer() {
+        const bars = visualizer.children;
+        vizInterval = setInterval(() => { for(let b of bars) { b.style.height = Math.floor(Math.random()*15 + 5) + 'px'; } }, 100);
+    }
+    function stopVisualizer() { clearInterval(vizInterval); }
+    function toggleMusicWidget(e) { e.stopPropagation(); playSfx('click'); musicWidget.classList.toggle('minimized'); }
+    function closeMusicWidget(e) { e.stopPropagation(); playSfx('click'); audioPlayer.pause(); musicWidget.style.display='none'; }
+    musicWidget.onclick = function() { if(this.classList.contains('minimized')) { playSfx('click'); this.classList.remove('minimized'); } }
+
+    // --- 3. NAVIGATION ---
+    const introVideo = document.getElementById('intro-video');
+    introVideo.onended = function() { skipIntro(); };
+    function skipIntro() {
+        introVideo.pause();
+        document.getElementById('intro-screen').style.display = 'none';
+        document.getElementById('landing-page').style.display = 'block';
+        document.getElementById('music-widget').style.display = 'block';
+        loadTrack(0);
+    }
+    function goToScreen(screenId) {
+        playSfx('click');
+        document.querySelectorAll('.screen').forEach(s => { if(s.id !== 'intro-screen') s.classList.remove('active'); });
+        const target = document.getElementById(screenId);
+        if(target) { target.classList.add('active'); document.getElementById('landing-page').style.display = 'none'; }
+    }
+    function backToHome() {
+        playSfx('click');
+        document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+        document.getElementById('landing-page').style.display = 'block';
+    }
+    function toggleContact() {
+        playSfx('click');
+        const modal = document.getElementById('contact-modal');
+        modal.style.display = (modal.style.display === 'flex') ? 'none' : 'flex';
+    }
+
+    // --- 4. SEARCH LOGIC & EXPORT & TRAILER NÂNG CẤP ---
+    function performSearch() {
+        playSfx('click');
+        const p = document.getElementById('platform').value;
+        const m = document.getElementById('mode').value;
+        const b = document.getElementById('publisher').value;
+        const c = document.getElementById('cost').value;
+        const g = document.getElementById('genre').value;
+
+        // Map text for explanation
+        const pText = document.getElementById('platform').options[document.getElementById('platform').selectedIndex].text;
+        const mText = document.getElementById('mode').options[document.getElementById('mode').selectedIndex].text;
+        const gText = document.getElementById('genre').options[document.getElementById('genre').selectedIndex].text;
+
+        const result = gamesDatabase.find(x => x.n === p && x.k === m && x.h === b && x.c === c && x.t === g);
+        const area = document.getElementById('result-area');
+        area.style.display = 'block';
+
+        if(result) {
+            playSfx('success');
+            const imgUrl = `images/${result.name}.jpg`;
+            const holder = `https://placehold.co/150x200/0a0a12/0ac8ff?text=${encodeURIComponent(result.name)}`;
+            const explanation = `Hệ thống chọn vì bạn tìm game ${gText} trên ${pText}, chế độ ${mText}.`;
+            // Trailer ID hoặc Tên Game để tìm kiếm
+            const trailerId = result.trailer || result.name; 
+
+            area.innerHTML = `
+                <div class="game-card" id="capture-area" onmousemove="handleTilt(event, this)" onmouseleave="resetTilt(this)">
+                    <img class="game-image" src="${imgUrl}" onerror="this.src='${holder}'">
+                    <div class="game-info">
+                        <h3 class="game-title">${result.name}</h3>
+                        <div style="font-size:12px; color:var(--accent-gold); margin-bottom:10px;">MÃ SỐ: ${result.id}</div>
+                        <div class="game-desc">${result.desc}</div>
+                        
+                        <div class="logic-box">
+                            <strong>> LOGIC HỆ THỐNG:</strong><br>${explanation}
+                        </div>
+
+                        <div class="res-actions">
+                            <button class="res-btn" onmouseenter="playSfx('hover')" onclick="openTrailer('${trailerId}')">
+                                <i class="fa-brands fa-youtube"></i> XEM TRAILER
+                            </button>
+                            <button class="res-btn" onmouseenter="playSfx('hover')" onclick="saveResultImage()">
+                                <i class="fa-solid fa-camera"></i> LƯU ẢNH
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        } else {
+            area.innerHTML = `<div style="text-align:center; color:var(--secondary-neon); padding:20px;">KHÔNG TÌM THẤY DỮ LIỆU PHÙ HỢP</div>`;
+        }
+    }
+
+    // --- 5. TRAILER FUNCTIONS (TỰ ĐỘNG TÌM KIẾM NẾU KHÔNG CÓ ID) ---
+    function openTrailer(idOrName) {
+        playSfx('click');
+        const modal = document.getElementById('trailer-modal');
+        const frame = document.getElementById('trailer-frame');
+        
+        // Kiểm tra xem đầu vào có phải là ID Youtube (thường 11 ký tự, không khoảng trắng) hay là Tên Game
+        // Đơn giản hóa: Nếu có khoảng trắng -> Tên Game -> Mở Search Youtube
+        if (idOrName.includes(" ") || idOrName.length > 20) {
+             window.open(`https://www.youtube.com/results?search_query=${encodeURIComponent(idOrName + " trailer")}`, '_blank');
+             return; // Không mở popup
+        }
+
+        // Nếu là ID Youtube chuẩn
+        frame.src = `https://www.youtube.com/embed/${idOrName}?autoplay=1`;
+        modal.style.display = 'flex';
+    }
+
+    function closeTrailer() {
+        playSfx('click');
+        const modal = document.getElementById('trailer-modal');
+        const frame = document.getElementById('trailer-frame');
+        frame.src = ""; // Stop video
+        modal.style.display = 'none';
+    }
+
+    // 6. EXPORT IMAGE
+    function saveResultImage() {
+        playSfx('click');
+        const element = document.getElementById('capture-area');
+        html2canvas(element, { backgroundColor: "#0f1218", scale: 2 }).then(canvas => {
+            const link = document.createElement('a');
+            link.download = 'ket-qua-game.png';
+            link.href = canvas.toDataURL();
+            link.click();
+        });
+    }
+
+    // 7. SFX GENERATOR
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    function playSfx(type) {
+        if(audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gainNode = audioCtx.createGain();
+        osc.connect(gainNode);
+        gainNode.connect(audioCtx.destination);
+
+        if (type === 'hover') {
+            osc.frequency.setValueAtTime(800, audioCtx.currentTime);
+            osc.frequency.exponentialRampToValueAtTime(1200, audioCtx.currentTime + 0.05);
+            gainNode.gain.setValueAtTime(0.05, audioCtx.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.05);
+            osc.start(); osc.stop(audioCtx.currentTime + 0.05);
+        } else if (type === 'click') {
+            osc.type = 'square';
+            osc.frequency.setValueAtTime(200, audioCtx.currentTime);
+            gainNode.gain.setValueAtTime(0.1, audioCtx.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.1);
+            osc.start(); osc.stop(audioCtx.currentTime + 0.1);
+        } else if (type === 'success') {
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(400, audioCtx.currentTime);
+            osc.frequency.linearRampToValueAtTime(800, audioCtx.currentTime + 0.2);
+            gainNode.gain.setValueAtTime(0.1, audioCtx.currentTime);
+            gainNode.gain.linearRampToValueAtTime(0.001, audioCtx.currentTime + 0.5);
+            osc.start(); osc.stop(audioCtx.currentTime + 0.5);
+        }
+    }
+
+    // 8. 3D TILT EFFECT
+    function handleTilt(e, el) {
+        const rect = el.getBoundingClientRect();
+        const x = e.clientX - rect.left; const y = e.clientY - rect.top;
+        const cx = rect.width / 2; const cy = rect.height / 2;
+        const rotateX = ((y - cy) / cy) * -10; const rotateY = ((x - cx) / cx) * 10;
+        el.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
+    }
+    function resetTilt(el) { el.style.transform = `perspective(1000px) rotateX(0) rotateY(0) scale(1)`; }
+
+    // 9. MATRIX EFFECT
+    const canvas = document.getElementById('matrix-bg');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+    const drops = Array(Math.floor(canvas.width/20)).fill(1);
+    function drawMatrix() {
+        ctx.fillStyle = 'rgba(10, 10, 18, 0.1)'; ctx.fillRect(0,0,canvas.width,canvas.height);
+        ctx.fillStyle = '#0ac8ff'; ctx.font = '15px monospace';
+        drops.forEach((y, i) => {
+            const text = String.fromCharCode(Math.random()*128);
+            ctx.fillText(text, i*20, y*20);
+            if(y*20 > canvas.height && Math.random()>0.98) drops[i]=0;
+            drops[i]++;
+        });
+    }
+    setInterval(drawMatrix, 50);
+</script>
